@@ -74,6 +74,7 @@ export const products = [
   },
   {
     id: 'just-one-coffee',
+    photo: 'img/photo-just-one-coffee.webp',
     name: 'Just One Coffee',
     priceCents: 3000,
     alt: 'Murray at a cafe table holding a tiny cup beside a pyramid of six more',
@@ -81,6 +82,7 @@ export const products = [
   },
   {
     id: 'two-scoops',
+    photo: 'img/photo-two-scoops.webp',
     name: 'Two Scoops',
     priceCents: 3000,
     alt: 'Murray holding an ice cream cone stacked seven scoops high',
