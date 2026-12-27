@@ -16,7 +16,7 @@ export default async (req) => {
   } catch {
     return reply(400, { error: 'Bad cart' });
   }
-  if (!Array.isArray(items) || !items.length || items.length > 30) return reply(400, { error: 'Bad cart' });
+  if (!Array.isArray(items) || !items.length || items.length > 20) return reply(400, { error: 'Bad cart' });
 
   const site = new URL(req.url).origin;
   const form = new URLSearchParams({
@@ -40,6 +40,9 @@ export default async (req) => {
     form.set(`${line}[price_data][unit_amount]`, p.priceCents);
     form.set(`${line}[price_data][product_data][name]`, `${p.name} tee, size ${item.size}`);
   }
+
+  // Read back by stripe-webhook.mjs to place the Printify order.
+  form.set('metadata[cart]', items.map((i) => `${i.id}:${i.size}:${i.qty}`).join(','));
 
   const res = await fetch('https://api.stripe.com/v1/checkout/sessions', {
     method: 'POST',

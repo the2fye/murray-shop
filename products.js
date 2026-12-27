@@ -9,9 +9,16 @@ export const shop = {
   // Flat US shipping per order, in cents. 500 = $5.00. Leave null until you've checked Printify's rate.
   shippingCents: null,
 
+  // Shirt color, spelled the way Printify spells it.
+  color: 'Ivory',
+
+  // Big photo at the top of the homepage, like 'img/photo-cover.webp'. Empty = Murray and his slider go first.
+  cover: '',
+
   sizes: ['S', 'M', 'L', 'XL', '2XL', '3XL'],
 };
 
+// To show a photo of someone wearing a tee, add a line like:  photo: 'img/photo-long-lunch.webp',
 export const products = [
   {
     id: 'long-lunch',

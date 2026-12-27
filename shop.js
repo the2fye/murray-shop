@@ -6,19 +6,31 @@ const byId = (id) => products.find((p) => p.id === id);
 
 /* ---------- tee cards and product pages ---------- */
 
+const wide = (p) => p.photo
+  ? `<img class="photo" src="${p.photo}" loading="lazy" alt="A man wearing the ${p.name} tee">`
+  : `<img src="img/tee-${p.id}.webp" width="1148" height="1200" loading="lazy" alt="${p.alt}, printed on an ivory tee">`;
+
 const card = (p, small) => `
   <a class="card${small ? ' small' : ''}" href="#${p.id}">
-    <img src="img/tee-${p.id}.webp" width="1148" height="1200" loading="lazy" alt="${p.alt}, printed on an ivory tee">
+    <div class="frame">${wide(p)}</div>
     <div class="line"><h3>${p.name}</h3><span class="price">${money(p.priceCents)}</span></div>
   </a>`;
 
 $('grid').innerHTML = products.map((p) => card(p)).join('');
+
+// With a cover photo, the photo opens the page and Murray moves below the tees.
+if (shop.cover) {
+  $('cover').innerHTML = `<img src="${shop.cover}" alt="Murray tees at night on a boat"><a class="button" href="#tees">See the tees</a>`;
+  $('cover').hidden = false;
+  $('tees').after($('home'));
+}
 
 function showProduct(p) {
   $('view-product').innerHTML = `
     <a class="back" href="#tees">All tees</a>
     <div class="product-top">
       <div class="gallery">
+        ${p.photo ? `<div class="full">${wide(p)}</div>` : ''}
         <div><img src="img/tee-${p.id}.webp" width="1148" height="1200" alt="${p.alt}, printed on an ivory tee"></div>
         <div class="print"><img src="img/art-${p.id}.webp" alt="Close-up of the ${p.name} drawing"></div>
       </div>
