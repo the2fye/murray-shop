@@ -47,6 +47,7 @@ export const products = [
   },
   {
     id: 'very-busy',
+    photo: 'img/photo-very-busy.webp',
     side: 'back',
     name: 'Very Busy',
     priceCents: 3000,
@@ -55,6 +56,7 @@ export const products = [
   },
   {
     id: 'late-checkout',
+    photo: 'img/photo-late-checkout.webp',
     side: 'back',
     name: 'Late Checkout',
     priceCents: 3000,
@@ -63,6 +65,7 @@ export const products = [
   },
   {
     id: 'high-tide',
+    photo: 'img/photo-high-tide.webp',
     side: 'back',
     name: 'High Tide',
     priceCents: 3000,
@@ -85,6 +88,7 @@ export const products = [
   },
   {
     id: 'gone-fishing',
+    photo: 'img/photo-gone-fishing.webp',
     side: 'back',
     name: 'Gone Fishing',
     priceCents: 3000,
