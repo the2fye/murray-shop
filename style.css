@@ -40,7 +40,7 @@ nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
 
 /* cover photo, once there is one */
 .cover { position: relative; }
-.cover img { width: 100%; height: min(86vh, 900px); object-fit: cover; }
+.cover img { width: 100%; height: min(86vh, 900px); object-fit: cover; object-position: 78% 50%; }
 .cover .button { position: absolute; left: var(--pad); bottom: clamp(20px, 5vw, 56px); }
 
 /* hero: Murray on paper */

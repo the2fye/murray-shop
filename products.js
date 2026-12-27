@@ -13,7 +13,7 @@ export const shop = {
   color: 'Ivory',
 
   // Big photo at the top of the homepage, like 'img/photo-cover.webp'. Empty = Murray and his slider go first.
-  cover: '',
+  cover: 'img/photo-cover.webp',
 
   sizes: ['S', 'M', 'L', 'XL', '2XL', '3XL'],
 };
