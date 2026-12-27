@@ -8,7 +8,7 @@ const byId = (id) => products.find((p) => p.id === id);
 
 const wide = (p) => p.photo
   ? `<img class="photo" src="${p.photo}" loading="lazy" alt="A man wearing the ${p.name} tee">`
-  : `<img src="img/tee-${p.id}.webp" width="1148" height="1200" loading="lazy" alt="${p.alt}, printed on an ivory tee">`;
+  : `<img src="img/tee-${p.id}.webp" width="1148" height="1200" loading="lazy" alt="${p.alt}, printed on the ${p.side || 'front'} of an ivory tee">`;
 
 const card = (p, small) => `
   <a class="card${small ? ' small' : ''}" href="#${p.id}">
@@ -31,7 +31,8 @@ function showProduct(p) {
     <div class="product-top">
       <div class="gallery">
         ${p.photo ? `<div class="full">${wide(p)}</div>` : ''}
-        <div><img src="img/tee-${p.id}.webp" width="1148" height="1200" alt="${p.alt}, printed on an ivory tee"></div>
+        <div><img src="img/tee-${p.id}.webp" width="1148" height="1200" alt="${p.alt}, printed on the ${p.side || 'front'} of an ivory tee"></div>
+        ${p.side === 'back' ? `<div><img src="img/tee-front-small.webp" width="1148" height="1200" loading="lazy" alt="The front: a small lion head on the chest"></div>` : ''}
         <div class="print"><img src="img/art-${p.id}.webp" alt="Close-up of the ${p.name} drawing"></div>
       </div>
       <form class="buy" id="buy">
@@ -45,7 +46,8 @@ function showProduct(p) {
         <button class="button" type="submit">Add to cart</button>
         <ul>
           <li>Heavyweight ivory cotton, relaxed fit</li>
-          <li>One ink, hunter green, printed on the front</li>
+          <li>${p.side === 'back' ? 'Big drawing on the back, small lion head on the front' : 'Big drawing on the front'}</li>
+          <li>One ink, hunter green</li>
           <li>Printed after you order it</li>
           <li>Wash cold, inside out. Tumble dry low. Murray didn't.</li>
         </ul>

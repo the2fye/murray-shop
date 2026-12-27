@@ -19,9 +19,11 @@ export const shop = {
 };
 
 // To show a photo of someone wearing a tee, add a line like:  photo: 'img/photo-long-lunch.webp',
+// side: 'back' means the big drawing is on the back, with a small lion head on the front chest.
 export const products = [
   {
     id: 'long-lunch',
+    photo: 'img/photo-long-lunch.webp',
     name: 'Long Lunch',
     priceCents: 3000,
     alt: 'Murray on a checked blanket with wine, cheese and a baguette as tall as he is',
@@ -29,6 +31,7 @@ export const products = [
   },
   {
     id: 'on-the-rocks',
+    photo: 'img/photo-on-the-rocks.webp',
     name: 'On the Rocks',
     priceCents: 3000,
     alt: 'Murray asleep, draped over a huge rock by the water with a drink in his paw',
@@ -36,6 +39,7 @@ export const products = [
   },
   {
     id: 'windows-down',
+    photo: 'img/photo-windows-down.webp',
     name: 'Windows Down',
     priceCents: 3000,
     alt: 'Murray driving a convertible with his mane streaming out behind him',
@@ -43,6 +47,7 @@ export const products = [
   },
   {
     id: 'very-busy',
+    side: 'back',
     name: 'Very Busy',
     priceCents: 3000,
     alt: 'Murray asleep in a hammock between two palm trees, a page dangling from his paw',
@@ -50,6 +55,7 @@ export const products = [
   },
   {
     id: 'late-checkout',
+    side: 'back',
     name: 'Late Checkout',
     priceCents: 3000,
     alt: 'Murray in a bubble bath raising a glass, with a rubber duck in his mane',
@@ -57,6 +63,7 @@ export const products = [
   },
   {
     id: 'high-tide',
+    side: 'back',
     name: 'High Tide',
     priceCents: 3000,
     alt: 'Murray in a folding deck chair in shallow water with a seagull sitting on his mane',
@@ -78,6 +85,7 @@ export const products = [
   },
   {
     id: 'gone-fishing',
+    side: 'back',
     name: 'Gone Fishing',
     priceCents: 3000,
     alt: 'Murray asleep in a rowboat with a fishing line tied to his toe while a fish looks on',
