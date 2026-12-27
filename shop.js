@@ -184,7 +184,6 @@ document.forms['email-list'].addEventListener('submit', async (e) => {
 /* ---------- Murray's mane, drawn live ---------- */
 
 const INK = '#1c3f30';
-const PAPER = '#f7f0df';
 const canvas = $('mane');
 const ctx = canvas.getContext('2d');
 const slider = $('humidity');
@@ -193,9 +192,11 @@ const pics = Object.fromEntries(['face', 'face-wide'].map((n) => [n, Object.assi
 // Fixed random numbers, so the same hairs stay put while the mane grows.
 let seed = 7;
 const rand = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
-const COUNT = 74;
-const hairs = Array.from({ length: COUNT }, (_, i) => ({ a: ((i + rand() * .6) / COUNT) * Math.PI * 2, len: .9 + rand() * .2, flip: rand() < .16 ? -.6 : 1 }));
-const shine = Array.from({ length: 105 }, (_, i) => ({ a: ((i + rand() * .8) / 105) * Math.PI * 2, from: .5 + rand() * .2, to: .74 + rand() * .18 }));
+const makeRing = (count, from, to, skip) => Array.from({ length: count }, (_, i) => {
+  const place = (i / count) * 46, spot = place % 1; // 46 loose clumps, longest hair in the middle of each
+  return { a: ((i + rand() - .5) / count) * Math.PI * 2, from: from * (.9 + rand() * .2), to: to * (to === 1 ? 1.08 - .5 * Math.abs(spot - .5) : 1) * (.95 + rand() * .1), w: 5 + rand() * 4, bend: .8 + rand() * .4, off: rand() < skip };
+}).filter((s) => !s.off);
+const hairs = [...makeRing(300, .56, 1, .06), ...makeRing(180, .4, .82, .16), ...makeRing(170, .22, .64, .04)];
 
 // One tapered brush stroke, bending as it goes out from the middle.
 function strand(a, r0, r1, width, curl, color) {
@@ -229,14 +230,10 @@ function drawMurray(h = shown) {
   const R = 150 + h * 245;
   const curl = .15 + h * .55;
   ctx.beginPath();
-  ctx.arc(0, 0, R * .8, 0, 7);
+  ctx.arc(0, 0, R * .34, 0, 7); // no bald spot behind his face
   ctx.fillStyle = INK;
   ctx.fill();
-  for (const s of hairs) strand(s.a, R * .4, R * s.len, 50 + h * 44, curl * s.flip, INK);
-  for (const s of shine) {
-    const from = Math.max(118, R * s.from), to = R * s.to;
-    if (to > from + 12) strand(s.a, from, to, 5 + h * 3, curl * .8, PAPER);
-  }
+  for (const s of hairs) strand(s.a, R * s.from, R * s.to, s.w * (1 + h * .7), curl * s.bend, INK);
   const face = pics[h > .88 ? 'face-wide' : 'face'];
   if (face.naturalWidth) ctx.drawImage(face, -132, -150, 320, 280);
 }
