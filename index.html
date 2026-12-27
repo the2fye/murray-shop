@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Murray: tees about a lion with bad hair</title>
+<meta name="claude:search" content="Online T-shirt store for Murray, a cartoon lion with bad hair. Shoppers drag a humidity slider that grows his mane, browse five graphic tees, pick a size, fill a cart and join an email list. Ivory page with bold hunter green ink drawings.">
+<meta name="description" content="Five tees about Murray, a lion who has lost control of his mane.">
+<meta property="og:title" content="Murray has bad hair days">
+<meta property="og:description" content="Five tees about a lion who has lost control of his mane.">
+<meta name="theme-color" content="#f7f0df">
+<link rel="icon" href="img/face.webp">
+<link rel="preload" href="fonts/chelsea-market.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="logo" href="#home">Murray</a>
+  <nav aria-label="Main">
+    <a href="#tees">Tees</a>
+    <a href="#about">About him</a>
+  </nav>
+  <button id="cart-open" class="cart-button" type="button">Cart <span id="cart-count">0</span></button>
+</header>
+
+<main id="view-home">
+  <section class="hero" id="home">
+    <div class="hero-words">
+      <h1>Murray has bad hair days</h1>
+      <p>Mostly on days with weather. Go ahead, see for yourself.</p>
+      <label for="humidity">Humidity <output id="humidity-out" for="humidity">40%</output></label>
+      <input id="humidity" type="range" min="0" max="100" value="40">
+      <a class="button" href="#tees">See the tees</a>
+    </div>
+    <canvas id="mane" role="img" aria-label="Murray the lion. His mane grows as the humidity goes up."></canvas>
+  </section>
+
+  <section class="tees" id="tees">
+    <h2>Five tees, five bad decisions</h2>
+    <div id="grid" class="grid"></div>
+  </section>
+
+  <section class="about" id="about">
+    <img src="img/murray.webp" width="816" height="1200" loading="lazy" alt="Murray standing with one hand on his hip, looking off to the side">
+    <div>
+      <h2>About Murray</h2>
+      <p>Lions are supposed to be impressive. Murray got the hair and stopped there.</p>
+      <p>He has never won a fight with a brush, a dryer or the weather. He does not want to talk about it.</p>
+      <p>Every tee is an original drawing, printed in one green ink on an ivory shirt.</p>
+    </div>
+  </section>
+</main>
+
+<main id="view-product" class="product" hidden></main>
+
+<section class="list" id="list">
+  <h2 id="list-title">Hear when the next one drops</h2>
+  <p id="list-text">New tees and nothing else. Murray does not write newsletters.</p>
+  <form name="email-list" method="POST" data-netlify="true" netlify-honeypot="website">
+    <input type="hidden" name="form-name" value="email-list">
+    <p hidden><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></p>
+    <label for="email">Email address</label>
+    <div class="row">
+      <input id="email" name="email" type="email" autocomplete="email" required>
+      <button class="button" type="submit">Sign me up</button>
+    </div>
+    <p id="list-status" role="status"></p>
+  </form>
+</section>
+
+<footer>
+  <p>Murray. Combed by no one.</p>
+  <p id="policy">Shipping and return details go up here before the shop opens.</p>
+</footer>
+
+<dialog id="cart" aria-labelledby="cart-title">
+  <div class="cart-head">
+    <h2 id="cart-title">Your cart</h2>
+    <button id="cart-close" type="button">Close</button>
+  </div>
+  <div id="cart-lines"></div>
+  <div id="cart-foot"></div>
+</dialog>
+
+<noscript><p class="noscript">This shop needs JavaScript turned on.</p></noscript>
+<script type="module" src="shop.js"></script>
+</body>
+</html>
