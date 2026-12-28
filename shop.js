@@ -20,9 +20,15 @@ $('grid').innerHTML = products.map((p) => card(p)).join('');
 
 // With a cover photo, the photo opens the page and Murray moves below the tees.
 if (shop.cover) {
-  $('cover').innerHTML = `<img src="${shop.cover}" alt="Murray tees at night on a boat"><a class="button" href="#tees">See the tees</a>`;
+  $('cover').innerHTML = `<img src="${shop.cover}" alt="Murray tees at night on a boat">
+    <div class="cover-words">
+      <h1>The lion is on vacation</h1>
+      <p>Tees about Murray, who has big hair and nowhere to be.</p>
+      <a class="button" href="#tees">See the tees</a>
+    </div>`;
   $('cover').hidden = false;
   $('tees').after($('home'));
+  $('home').querySelector('h1').outerHTML = '<h2>Murray has bad hair days</h2>';  // one main heading per page
 }
 
 function showProduct(p) {

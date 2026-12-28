@@ -41,7 +41,16 @@ nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
 /* cover photo, once there is one */
 .cover { position: relative; }
 .cover img { width: 100%; height: min(86vh, 900px); object-fit: cover; object-position: 78% 50%; }
-.cover .button { position: absolute; left: var(--pad); bottom: clamp(20px, 5vw, 56px); }
+.cover::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(13 24 19 / .82), rgb(13 24 19 / .5) 38%, transparent 62%); }
+.cover-words { position: absolute; z-index: 1; left: var(--pad); top: 50%; translate: 0 -50%; width: min(46%, 700px); display: grid; gap: 20px; justify-items: start; }
+.cover-words h1 { font-size: clamp(42px, 6.6vw, 112px); }
+.cover-words p { font-size: clamp(18px, 1.5vw, 23px); max-width: 32ch; }
+.hero h2 { font-size: clamp(38px, 5.4vw, 72px); }
+@media (max-width: 760px) {
+  .cover img { height: 58svh; min-height: 340px; }
+  .cover::after { inset: 0 0 auto; height: max(58svh, 340px); background: linear-gradient(transparent 70%, var(--night)); }
+  .cover-words { position: relative; left: 0; top: 0; translate: none; width: auto; margin-top: -20px; padding: 0 var(--pad) 8px; gap: 14px; }
+}
 
 /* hero: Murray on paper */
 .hero { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; gap: 16px; padding: 16px max(var(--pad), calc((100vw - 1264px) / 2)) 40px; background: var(--ivory); color: var(--text); }
