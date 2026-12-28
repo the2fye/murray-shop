@@ -26,7 +26,7 @@ Plain HTML, CSS and JavaScript. There is no build step.
 2. Stripe webhook: send `checkout.session.completed` and `checkout.session.async_payment_succeeded` to `https://YOUR-SITE/.netlify/functions/stripe-webhook`. Its signing secret goes in Netlify as `STRIPE_WEBHOOK_SECRET`.
 3. In `products.js`, set `shippingCents` and change `open` to `true`. Push.
 4. Buy a tee with Stripe's test card. Test payments never place a Printify order.
-5. Swap in the live key and a live webhook secret, then redeploy.
+5. Swap in the live key and a live webhook secret, then set `testing` to `false` in `products.js` and push.
 6. Put your shipping and return policy in the footer of `index.html`.
 
 If a paid order can't be placed, Stripe shows the webhook as failed and retries it. The reason is in the Netlify function log.

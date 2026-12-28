@@ -124,7 +124,7 @@ function drawCart() {
   const total = cart.reduce((n, l) => n + byId(l.id).priceCents * l.qty, 0);
   $('cart-foot').innerHTML = `
     <div class="total"><span>Subtotal</span><span>${money(total)}</span></div>
-    <p>${shop.open ? `Shipping is ${money(shop.shippingCents)} flat. US only for now.` : "The shop isn't open yet. Leave your email and you'll hear when it is."}</p>
+    <p>${shop.open ? `Shipping is ${money(shop.shippingCents)} flat. US only for now.${shop.testing ? " We're still testing checkout, so orders aren't real yet." : ''}` : "The shop isn't open yet. Leave your email and you'll hear when it is."}</p>
     <button class="button" type="button" id="checkout">${shop.open ? 'Check out' : 'Tell me when it opens'}</button>
     <p id="cart-status" role="status"></p>`;
   $('checkout').addEventListener('click', shop.open ? checkout : askForEmail);
@@ -173,7 +173,7 @@ if (!shop.open) {
   $('list-title').textContent = 'Opening soon';
   $('list-text').textContent = "Leave your email and you'll hear the day the tees go on sale.";
 } else {
-  $('policy').textContent = `Flat ${money(shop.shippingCents)} US shipping.`;
+  $('policy').textContent = `Flat ${money(shop.shippingCents)} US shipping.${shop.testing ? " Checkout is being tested, so orders aren't real yet." : ''}`;
 }
 
 document.forms['email-list'].addEventListener('submit', async (e) => {

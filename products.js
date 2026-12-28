@@ -4,10 +4,13 @@
 export const shop = {
   // false: people can browse and join the email list, but can't pay.
   // true: the cart goes to Stripe. Also needs shippingCents below and STRIPE_SECRET_KEY in Netlify.
-  open: false,
+  open: true,
+
+  // true while Stripe uses the test key: the site says orders aren't real yet. Set to false on launch day.
+  testing: true,
 
   // Flat US shipping per order, in cents. 500 = $5.00. Leave null until you've checked Printify's rate.
-  shippingCents: null,
+  shippingCents: 499,
 
   // Shirt color, spelled the way Printify spells it.
   color: 'Ivory',
