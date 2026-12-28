@@ -18,7 +18,7 @@ Plain HTML, CSS and JavaScript. There is no build step.
 1. In Printify, make each tee with the PNG files. The product name must match `products.js` exactly, like `Long Lunch`. Tees marked `side: 'back'` get the big drawing on the back and `Small lion head - front chest.png` on the left chest. Turn on the same shirt color and sizes listed there. Save each one, but don't press Publish.
 2. Printify: My Profile, Connections, make a personal access token with `shops.read`, `products.read` and `orders.write`.
 3. Netlify: Environment variables, add it as `PRINTIFY_TOKEN`. Never put it in this repo. Redeploy.
-4. Open `/.netlify/functions/printify-check` on the site. Every tee should say OK.
+4. Add `PRINTIFY_CHECK` = `on` in Netlify, redeploy, and open `/.netlify/functions/printify-check`. Every tee should say OK. Then delete that variable.
 
 ## Open the shop
 

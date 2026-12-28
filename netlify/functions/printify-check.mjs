@@ -1,9 +1,10 @@
 // Open /.netlify/functions/printify-check to see which tees are linked to Printify.
-// Shows names and sizes only, nothing private.
+// Off unless PRINTIFY_CHECK is set to "on" in Netlify, so strangers can't use up your Printify requests.
 import { shop, products } from '../../products.js';
 import { getShopId, getCatalog, findVariant } from '../lib/printify.mjs';
 
 export default async () => {
+  if (process.env.PRINTIFY_CHECK !== 'on') return new Response('Not found\n', { status: 404 });
   if (!process.env.PRINTIFY_TOKEN) return new Response('PRINTIFY_TOKEN is not set in Netlify yet.\n');
   try {
     const catalog = await getCatalog(await getShopId());

@@ -2,6 +2,12 @@
 // Prices come from products.js, never from the browser, so nobody can edit their own total.
 import { shop, products } from '../../products.js';
 
+// One person can open checkout 20 times a minute. More than that is a bot.
+export const config = {
+  path: '/api/checkout',
+  rateLimit: { windowLimit: 20, windowSize: 60, aggregateBy: ['ip', 'domain'] },
+};
+
 const reply = (status, body) => Response.json(body, { status });
 
 export default async (req) => {
