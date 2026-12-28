@@ -1,21 +1,11 @@
 import { shop, products } from './products.js';
+import { tracking } from './pixel.js';
 
 const $ = (id) => document.getElementById(id);
 const money = (cents) => '$' + (cents / 100).toFixed(2).replace('.00', '');
 const byId = (id) => products.find((p) => p.id === id);
 
-/* ---------- Meta Pixel ---------- */
-
-// Only runs on the real site, and never for browsers that ask not to be tracked.
-const tracking = shop.pixel && location.hostname === 'murraytees.com' && !navigator.globalPrivacyControl && navigator.doNotTrack !== '1';
-if (tracking) {
-  const q = window.fbq = window._fbq = function () { q.callMethod ? q.callMethod.apply(q, arguments) : q.queue.push(arguments); };
-  Object.assign(q, { push: q, loaded: true, version: '2.0', queue: [] });
-  document.head.append(Object.assign(document.createElement('script'), { async: true, src: 'https://connect.facebook.net/en_US/fbevents.js' }));
-  fbq('set', 'autoConfig', false, shop.pixel); // no automatic button or page scraping, just the events below
-  fbq('init', shop.pixel);
-  fbq('track', 'PageView');
-}
+/* ---------- Meta Pixel events ---------- */
 
 // lines are cart lines: { id, qty }
 function track(event, lines) {
