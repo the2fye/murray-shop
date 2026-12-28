@@ -173,7 +173,8 @@ if (!shop.open) {
   $('list-title').textContent = 'Opening soon';
   $('list-text').textContent = "Leave your email and you'll hear the day the tees go on sale.";
 } else {
-  $('policy').textContent = `Flat ${money(shop.shippingCents)} US shipping. Every tee is made to order, so no returns or exchanges.${shop.testing ? " Checkout is being tested, so orders aren't real yet." : ''}`;
+  const mail = `<a href="mailto:${shop.email}">${shop.email}</a>`;
+  $('policy').innerHTML = `Flat ${money(shop.shippingCents)} shipping, US only. No returns or exchanges, since every tee is made to order. If yours shows up damaged or misprinted, email a photo to ${mail} within 30 days of delivery and we'll replace it.${shop.testing ? " We're testing checkout before we open, so orders aren't real yet." : ''}`;
 }
 
 document.forms['email-list'].addEventListener('submit', async (e) => {

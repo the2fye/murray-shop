@@ -2,6 +2,9 @@
 // The page and the checkout function both read it, so prices can't get out of sync.
 
 export const shop = {
+  // Where customers write. Shown in the footer.
+  email: 'shopmurray.tees@gmail.com',
+
   // false: people can browse and join the email list, but can't pay.
   // true: the cart goes to Stripe. Also needs shippingCents below and STRIPE_SECRET_KEY in Netlify.
   open: true,
