@@ -10,7 +10,7 @@ export const shop = {
   open: true,
 
   // true while Stripe uses the test key: the site says orders aren't real yet. Set to false on launch day.
-  testing: true,
+  testing: false,
 
   // Flat US shipping per order, in cents. 500 = $5.00. Leave null until you've checked Printify's rate.
   shippingCents: 499,
