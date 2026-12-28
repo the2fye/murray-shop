@@ -121,6 +121,9 @@ legend { font-weight: 700; padding: 0 0 8px; }
 .list .button:hover { background: #fff; }
 
 footer { display: flex; flex-wrap: wrap; gap: 8px 32px; justify-content: space-between; padding: 28px var(--pad) 40px; }
+footer details { flex-basis: 100%; }
+footer summary { display: inline-flex; align-items: center; min-height: 44px; cursor: pointer; text-decoration: underline; text-underline-offset: 4px; }
+footer details p { margin-bottom: 12px; }
 
 /* cart */
 dialog { width: min(440px, 100vw); max-width: none; height: 100dvh; max-height: none; margin: 0 0 0 auto; padding: 20px; border: 0; background: var(--ivory); color: var(--text); }

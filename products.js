@@ -5,6 +5,9 @@ export const shop = {
   // Where customers write. Shown in the footer.
   email: 'shopmurray.tees@gmail.com',
 
+  // Meta Pixel ID, for Facebook and Instagram ads. '' turns it off.
+  pixel: '1876573626802857',
+
   // false: people can browse and join the email list, but can't pay.
   // true: the cart goes to Stripe. Also needs shippingCents below and STRIPE_SECRET_KEY in Netlify.
   open: true,

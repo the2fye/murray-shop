@@ -4,6 +4,31 @@ const $ = (id) => document.getElementById(id);
 const money = (cents) => '$' + (cents / 100).toFixed(2).replace('.00', '');
 const byId = (id) => products.find((p) => p.id === id);
 
+/* ---------- Meta Pixel ---------- */
+
+// Only runs on the real site, and never for browsers that ask not to be tracked.
+const tracking = shop.pixel && location.hostname === 'murraytees.com' && !navigator.globalPrivacyControl && navigator.doNotTrack !== '1';
+if (tracking) {
+  const q = window.fbq = window._fbq = function () { q.callMethod ? q.callMethod.apply(q, arguments) : q.queue.push(arguments); };
+  Object.assign(q, { push: q, loaded: true, version: '2.0', queue: [] });
+  document.head.append(Object.assign(document.createElement('script'), { async: true, src: 'https://connect.facebook.net/en_US/fbevents.js' }));
+  fbq('set', 'autoConfig', false, shop.pixel); // no automatic button or page scraping, just the events below
+  fbq('init', shop.pixel);
+  fbq('track', 'PageView');
+}
+
+// lines are cart lines: { id, qty }
+function track(event, lines) {
+  if (!tracking) return;
+  fbq('track', event, {
+    currency: 'USD',
+    value: lines.reduce((sum, l) => sum + byId(l.id).priceCents * l.qty, 0) / 100,
+    content_type: 'product',
+    content_ids: lines.map((l) => l.id),
+    num_items: lines.reduce((n, l) => n + l.qty, 0),
+  });
+}
+
 /* ---------- tee cards and product pages ---------- */
 
 const wide = (p) => p.photo
@@ -78,6 +103,7 @@ function route() {
   $('view-product').hidden = !p;
   if (p) {
     showProduct(p);
+    track('ViewContent', [{ id: p.id, qty: 1 }]);
     scrollTo({ top: 0, behavior: 'instant' });
   } else if (wasProduct) {
     drawMurray();
@@ -99,6 +125,7 @@ function addToCart(id, size) {
   if (line) line.qty = Math.min(line.qty + 1, 10);
   else cart.push({ id, size, qty: 1 });
   drawCart();
+  track('AddToCart', [{ id, qty: 1 }]);
   $('cart').showModal();
 }
 
@@ -166,6 +193,8 @@ async function checkout() {
     });
     const data = await res.json();
     if (!res.ok) throw new Error(data.error);
+    track('InitiateCheckout', cart);
+    try { sessionStorage.setItem('murray-paying', '1'); } catch { /* storage blocked */ }
     location.href = data.url;
   } catch {
     $('cart-status').textContent = "Checkout didn't open. You haven't been charged. Try again in a minute.";
@@ -285,6 +314,11 @@ route();
 
 // Stripe sends people back to /?paid=1
 if (new URLSearchParams(location.search).has('paid')) {
+  // Count the sale once, and only for someone who just came from checkout.
+  try {
+    if (sessionStorage.getItem('murray-paying') && cart.length) track('Purchase', cart);
+    sessionStorage.removeItem('murray-paying');
+  } catch { /* storage blocked */ }
   cart = [];
   drawCart();
   $('cart-lines').innerHTML = '<p>Order received. Stripe will email your receipt. Murray says thanks, or would.</p>';
